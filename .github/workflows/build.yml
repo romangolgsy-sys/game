@@ -1,0 +1,39 @@
+name: Build Game (Windows)
+
+on:
+  push:
+    branches: [ "main" ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v4
+
+    - name: Setup Godot
+      uses: chickensoft-games/setup-godot@v1
+      with:
+        version: 4.3.0
+        use-dotnet: false
+
+    - name: Download Export Templates
+      run: |
+        wget https://github.com/godotengine/godot/releases/download/4.3-stable/Godot_v4.3-stable_export_templates.tpz
+        mkdir -p ~/.local/share/godot/export_templates/4.3.stable
+        unzip Godot_v4.3-stable_export_templates.tpz -d ~/.local/share/godot/export_templates/
+        mv ~/.local/share/godot/export_templates/templates/* ~/.local/share/godot/export_templates/4.3.stable/
+        rm -rf ~/.local/share/godot/export_templates/templates
+
+    - name: Export Windows EXE
+      run: |
+        mkdir -p build/windows
+        godot --headless --export-release "Windows Desktop" build/windows/game.exe
+
+    - name: Upload Artifact
+      uses: actions/upload-artifact@v4
+      with:
+        name: Game-Windows
+        path: build/windows/game.exe
