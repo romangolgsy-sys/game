@@ -1,0 +1,20 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scripts/bridge_barrier.gd" id="1"]
+
+[sub_resource type="BoxShape3D" id="Box"]
+size = Vector3(1, 5, 1)
+
+[sub_resource type="BoxMesh" id="BarrierMesh"]
+size = Vector3(0.2, 4, 0.2)
+
+[node name="BridgeBarrier" type="Area3D"]
+script = ExtResource("1")
+
+[node name="Collision" type="CollisionShape3D" parent="."]
+shape = SubResource("Box")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5, 0)
+
+[node name="BarrierMesh" type="MeshInstance3D" parent="."]
+mesh = SubResource("BarrierMesh")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
