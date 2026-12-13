@@ -9,6 +9,7 @@ const MOUSE_SENS := 0.003
 const GRAVITY := 9.8
 
 var first_person: bool = false
+var _running: bool = false
 
 @onready var camera_rig: Node3D = $CameraRig
 @onready var spring_arm: SpringArm3D = $CameraRig/SpringArm3D
@@ -25,12 +26,20 @@ func _unhandled_input(event: InputEvent) -> void:
 		camera_rig.rotation.x = clamp(camera_rig.rotation.x, -1.2, 1.2)
 	if event.is_action_pressed("toggle_camera"):
 		_toggle_camera()
+	if event.is_action_pressed("pause"):
+		if Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
+			Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+		else:
+			Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 
 func _toggle_camera() -> void:
 	first_person = not first_person
 	spring_arm.spring_length = 0.0 if first_person else 4.0
 	model.visible = not first_person
 	camera_toggled.emit(first_person)
+
+func is_running() -> bool:
+	return _running
 
 func _physics_process(delta: float) -> void:
 	if not is_on_floor():
@@ -40,7 +49,8 @@ func _physics_process(delta: float) -> void:
 
 	var input_dir := Input.get_vector("move_left", "move_right", "move_forward", "move_back")
 	var direction := (transform.basis * Vector3(input_dir.x, 0, input_dir.y)).normalized()
-	var speed := RUN_SPEED if Input.is_action_pressed("run") else WALK_SPEED
+	_running = Input.is_action_pressed("run")
+	var speed := RUN_SPEED if _running else WALK_SPEED
 	if direction:
 		velocity.x = direction.x * speed
 		velocity.z = direction.z * speed
