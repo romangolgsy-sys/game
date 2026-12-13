@@ -17,6 +17,7 @@ TimeManager="*res://scripts/time_manager.gd"
 SaveManager="*res://scripts/save_manager.gd"
 MissionManager="*res://scripts/mission_manager.gd"
 SceneManager="*res://scripts/scene_manager.gd"
+EconomyManager="*res://scripts/economy_manager.gd"
 
 [display]
 
