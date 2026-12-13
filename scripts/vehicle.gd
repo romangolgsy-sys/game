@@ -12,6 +12,7 @@ var installed_parts: Dictionary = {}
 func _ready() -> void:
 	if data:
 		health = data.durability
+		engine_force_max = data.acceleration * 20.0
 	add_to_group("vehicle")
 
 func _physics_process(delta: float) -> void:
@@ -58,10 +59,14 @@ func _destroy() -> void:
 	queue_free()
 
 func apply_tuning(part_id: String, stat_mods: Dictionary) -> void:
+	if installed_parts.has(part_id):
+		return
 	installed_parts[part_id] = stat_mods
 	if stat_mods.has("engine_force"):
 		engine_force_max += stat_mods["engine_force"]
-	if stat_mods.has("max_speed"):
-		pass
+	if stat_mods.has("brake_force"):
+		brake_force += stat_mods["brake_force"]
 	if stat_mods.has("durability"):
 		health += stat_mods["durability"]
+	if stat_mods.has("handling"):
+		steer_angle_max += stat_mods["handling"] * 0.05
