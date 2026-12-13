@@ -1,72 +1,57 @@
 extends VehicleBody3D
-class_name Vehicle
 
-signal vehicle_entered(player: Node3D)
-signal vehicle_exited(player: Node3D)
+@export var data: VehicleData
+@export var engine_force_max: float = 200.0
+@export var brake_force: float = 10.0
+@export var steer_angle_max: float = 0.4
 
-const ENGINE_FORCE: float = 300.0
-const BRAKE_FORCE: float = 15.0
-const MAX_STEER: float = 0.5
-const STEER_SPEED: float = 3.0
-const EXIT_OFFSET: Vector3 = Vector3(-2, 0.5, 0)
-
-@onready var camera: Camera3D = $Camera3D
-@onready var enter_area: Interactable = $EnterArea
-
-var _driver: Node3D = null
-var _is_driven: bool = false
+var driver: Node3D = null
+var health: float = 100.0
+var installed_parts: Dictionary = {}
 
 func _ready() -> void:
-	camera.current = false
-	if enter_area != null:
-		enter_area.prompt_text = "Сесть в машину"
-		enter_area.interacted.connect(_on_enter_area_interacted)
+	if data:
+		health = data.durability
 
 func _physics_process(delta: float) -> void:
-	if not _is_driven:
+	if driver == null:
 		engine_force = 0.0
-		brake = BRAKE_FORCE
+		brake = brake_force
 		return
+	var throttle := Input.get_action_strength("move_forward") - Input.get_action_strength("move_back")
+	var steer := Input.get_action_strength("move_left") - Input.get_action_strength("move_right")
+	engine_force = throttle * engine_force_max
+	steering = lerp(steering, steer * steer_angle_max, 10.0 * delta)
 
-	var throttle: float = Input.get_axis("move_back", "move_forward")
-	var steer: float = Input.get_axis("move_right", "move_left")
-
-	engine_force = throttle * ENGINE_FORCE
-	brake = BRAKE_FORCE * 2.0 if Input.is_action_pressed("jump") else (0.0 if absf(throttle) > 0.1 else BRAKE_FORCE * 0.5)
-	steering = lerp(steering, steer * MAX_STEER, STEER_SPEED * delta)
-
-func _on_enter_area_interacted(player: Node3D) -> void:
-	if _is_driven and _driver == player: _exit_vehicle()
-	elif not _is_driven: _enter_vehicle(player)
-
-func _enter_vehicle(player: Node3D) -> void:
-	if player == null: return
-	_driver = player
-	_is_driven = true
-	camera.current = true
-	if player.has_method("set_movement_enabled"): player.set_movement_enabled(false)
+func enter(player: Node3D) -> void:
+	driver = player
 	player.visible = false
-	player.global_position = global_position
-	enter_area.prompt_text = "Выйти из машины"
+	player.set_physics_process(false)
+	var cam := player.get_node_or_null("CameraRig/SpringArm3D/Camera3D")
+	if cam:
+		cam.current = false
+	var vcam := get_node_or_null("VehicleCamera")
+	if vcam:
+		vcam.current = true
 
-func _exit_vehicle() -> void:
-	if _driver == null: return
-	camera.current = false
-	_driver.visible = true
-	_driver.global_position = global_position + EXIT_OFFSET + Vector3(0, 0.5, 0)
-	if _driver.has_method("set_movement_enabled"): _driver.set_movement_enabled(true)
-	if _driver.has_node("CameraPivot/Camera3D"):
-		var pcam: Camera3D = _driver.get_node("CameraPivot/Camera3D") as Camera3D
-		if pcam != null: pcam.current = true
-	enter_area.prompt_text = "Сесть в машину"
-	_driver = null
-	_is_driven = false
+func exit_vehicle(player: Node3D) -> void:
+	driver = null
+	player.visible = true
+	player.global_position = global_position + global_transform.basis.x * 3.0
+	player.set_physics_process(true)
+	var vcam := get_node_or_null("VehicleCamera")
+	if vcam:
+		vcam.current = false
+	var cam := player.get_node_or_null("CameraRig/SpringArm3D/Camera3D")
+	if cam:
+		cam.current = true
 
-func to_dict() -> Dictionary:
-	return {"pos": [global_position.x, global_position.y, global_position.z], "rot": [rotation.x, rotation.y, rotation.z]}
+func take_damage(amount: float) -> void:
+	health -= amount
+	if health <= 0.0:
+		_destroy()
 
-func from_dict(data: Dictionary) -> void:
-	var p: Array = data.get("pos", [0, 0, 0])
-	global_position = Vector3(float(p[0]), float(p[1]), float(p[2]))
-	var r: Array = data.get("rot", [0, 0, 0])
-	rotation = Vector3(float(r[0]), float(r[1]), float(r[2]))
+func _destroy() -> void:
+	if driver:
+		exit_vehicle(driver)
+	queue_free()
