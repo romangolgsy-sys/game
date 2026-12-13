@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="VehicleData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/vehicle_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "truck"
+display_name = "Грузовик"
+category = "truck"
+price = 22220
+max_speed = 20.0
+acceleration = 4.0
+handling = 0.6
+durability = 300.0
+seats = 2
