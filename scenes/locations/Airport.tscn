@@ -1,0 +1,14 @@
+[gd_scene load_steps=3 format=3 uid="uid://airport123"]
+
+[ext_resource type="Script" path="res://scripts/locations/Airport.gd" id="1_air"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_air"]
+size = Vector3(10, 5, 10)
+
+[node name="Airport" type="Area3D"]
+script = ExtResource("1_air")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("BoxShape3D_air")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
