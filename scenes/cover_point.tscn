@@ -1,0 +1,12 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/cover_point.gd" id="1"]
+
+[sub_resource type="BoxShape3D" id="Box"]
+size = Vector3(2, 2, 2)
+
+[node name="CoverPoint" type="Area3D"]
+script = ExtResource("1")
+
+[node name="Collision" type="CollisionShape3D" parent="."]
+shape = SubResource("Box")
