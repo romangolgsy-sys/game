@@ -1,0 +1,17 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/shop.gd" id="1"]
+
+[sub_resource type="BoxShape3D" id="Floor"]
+size = Vector3(10, 0.5, 10)
+
+[node name="ShopInterior" type="Node3D"]
+
+[node name="Floor" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.25, 0)
+
+[node name="Collision" type="CollisionShape3D" parent="Floor"]
+shape = SubResource("Floor")
+
+[node name="ShopScript" type="Node" parent="."]
+script = ExtResource("1")
