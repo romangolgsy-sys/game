@@ -1,0 +1,28 @@
+{
+	"id": "first_call",
+	"nodes": [
+		{
+			"id": "start",
+			"speaker": "Бандит",
+			"text": "Слышал, ты шустрый. Есть дело.",
+			"choices": [
+				{"text": "Я слушаю", "next": "agree"},
+				{"text": "Не интересно", "next": "refuse"}
+			]
+		},
+		{
+			"id": "agree",
+			"speaker": "Бандит",
+			"text": "Вот и молодец. Задание уже у тебя в телефоне.",
+			"action": "start_mission:first_job",
+			"next": null
+		},
+		{
+			"id": "refuse",
+			"speaker": "Бандит",
+			"text": "Как хочешь. Но подумай ещё раз.",
+			"action": "set_flag:refused_first_job:true",
+			"next": null
+		}
+	]
+}
