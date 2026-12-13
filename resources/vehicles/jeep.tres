@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="VehicleData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/vehicle_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "jeep"
+display_name = "Джип"
+category = "jeep"
+price = 16665
+max_speed = 28.0
+acceleration = 7.0
+handling = 0.8
+durability = 200.0
+seats = 5
