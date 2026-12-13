@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="VehicleData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/vehicle_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "motorcycle"
+display_name = "Мотоцикл"
+category = "motorcycle"
+price = 16665
+max_speed = 45.0
+acceleration = 15.0
+handling = 1.2
+durability = 60.0
+seats = 2
