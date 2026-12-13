@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="DistrictData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/district_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "district_10"
+display_name = "Трущобы"
+island = 2
+center = Vector3(600, 0, 700)
+radius = 100.0
+danger_level = 5
+has_school = false
+has_shop = false
+has_black_market = true
+has_airport = false
+has_military = false
+has_club = false
+has_bank = false
+scene_path = "res://scenes/district_10.tscn"
