@@ -4,6 +4,7 @@ extends Node
 signal money_changed(new_value: int)
 signal reputation_changed(new_value: int)
 signal world_flag_changed(flag_name: String, value: Variant)
+signal inventory_changed(item_id: String, added: bool)
 
 const START_MONEY: int = 100
 const START_REPUTATION: int = 0
@@ -14,12 +15,18 @@ const MIN_REPUTATION: int = -100
 var money: int = START_MONEY
 var reputation: int = START_REPUTATION
 var world_flags: Dictionary = {}
+
+# --- ИНВЕНТАРЬ ---
+## Список ID предметов, которые есть у игрока.
+var inventory: Array[String] = []
+
 var current_room_code: String = "story"
 var current_mode: String = "story"
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 
+# --- Деньги ---
 func add_money(amount: int) -> void:
 	money = max(MIN_MONEY, money + amount)
 	money_changed.emit(money)
@@ -35,6 +42,7 @@ func set_money(value: int) -> void:
 	money = max(MIN_MONEY, value)
 	money_changed.emit(money)
 
+# --- Репутация ---
 func add_reputation(amount: int) -> void:
 	reputation = clampi(reputation + amount, MIN_REPUTATION, MAX_REPUTATION)
 	reputation_changed.emit(reputation)
@@ -43,6 +51,7 @@ func set_reputation(value: int) -> void:
 	reputation = clampi(value, MIN_REPUTATION, MAX_REPUTATION)
 	reputation_changed.emit(reputation)
 
+# --- Флаги мира ---
 func set_flag(flag_name: String, value: Variant = true) -> void:
 	world_flags[flag_name] = value
 	world_flag_changed.emit(flag_name, value)
@@ -53,11 +62,35 @@ func get_flag(flag_name: String, default: Variant = false) -> Variant:
 func has_flag(flag_name: String) -> bool:
 	return world_flags.has(flag_name)
 
+# --- ИНВЕНТАРЬ ---
+## Добавить предмет в инвентарь (если такого еще нет).
+func add_item(id: String) -> void:
+	if id.is_empty():
+		return
+	if not inventory.has(id):
+		inventory.append(id)
+		inventory_changed.emit(id, true)
+
+## Проверить, есть ли предмет в инвентаре.
+func has_item(id: String) -> bool:
+	return inventory.has(id)
+
+## Удалить предмет из инвентаря.
+func remove_item(id: String) -> bool:
+	var idx: int = inventory.find(id)
+	if idx != -1:
+		inventory.remove_at(idx)
+		inventory_changed.emit(id, false)
+		return true
+	return false
+
+# --- Сериализация ---
 func to_dict() -> Dictionary:
 	return {
 		"money": money,
 		"reputation": reputation,
 		"world_flags": world_flags.duplicate(true),
+		"inventory": inventory.duplicate(), # Сохраняем инвентарь
 		"current_room_code": current_room_code,
 		"current_mode": current_mode,
 	}
@@ -66,6 +99,13 @@ func from_dict(data: Dictionary) -> void:
 	set_money(int(data.get("money", START_MONEY)))
 	set_reputation(int(data.get("reputation", START_REPUTATION)))
 	world_flags = (data.get("world_flags", {}) as Dictionary).duplicate(true)
+	
+	# Загружаем инвентарь
+	inventory.clear()
+	var loaded_inv: Array = data.get("inventory", [])
+	for item in loaded_inv:
+		inventory.append(String(item))
+		
 	current_room_code = String(data.get("current_room_code", "story"))
 	current_mode = String(data.get("current_mode", "story"))
 
@@ -73,6 +113,7 @@ func reset() -> void:
 	money = START_MONEY
 	reputation = START_REPUTATION
 	world_flags.clear()
+	inventory.clear() # Очищаем инвентарь при сбросе
 	current_room_code = "story"
 	current_mode = "story"
 	money_changed.emit(money)
