@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="DistrictData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/district_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "district_06"
+display_name = "Портовый"
+island = 2
+center = Vector3(0, 0, 500)
+radius = 120.0
+danger_level = 3
+has_school = false
+has_shop = true
+has_black_market = true
+has_airport = false
+has_military = false
+has_club = false
+has_bank = false
+scene_path = "res://scenes/district_06.tscn"
