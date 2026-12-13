@@ -17,8 +17,10 @@ var reputation: int = START_REPUTATION
 var world_flags: Dictionary = {}
 
 # --- ИНВЕНТАРЬ ---
-## Список ID предметов, которые есть у игрока.
 var inventory: Array[String] = []
+
+# --- ШКОЛА (ШАГ 5) ---
+var school_grades: Dictionary = {}
 
 var current_room_code: String = "story"
 var current_mode: String = "story"
@@ -63,7 +65,6 @@ func has_flag(flag_name: String) -> bool:
 	return world_flags.has(flag_name)
 
 # --- ИНВЕНТАРЬ ---
-## Добавить предмет в инвентарь (если такого еще нет).
 func add_item(id: String) -> void:
 	if id.is_empty():
 		return
@@ -71,11 +72,9 @@ func add_item(id: String) -> void:
 		inventory.append(id)
 		inventory_changed.emit(id, true)
 
-## Проверить, есть ли предмет в инвентаре.
 func has_item(id: String) -> bool:
 	return inventory.has(id)
 
-## Удалить предмет из инвентаря.
 func remove_item(id: String) -> bool:
 	var idx: int = inventory.find(id)
 	if idx != -1:
@@ -90,7 +89,8 @@ func to_dict() -> Dictionary:
 		"money": money,
 		"reputation": reputation,
 		"world_flags": world_flags.duplicate(true),
-		"inventory": inventory.duplicate(), # Сохраняем инвентарь
+		"inventory": inventory.duplicate(),
+		"school_grades": school_grades.duplicate(true), # Оценки для Шага 5
 		"current_room_code": current_room_code,
 		"current_mode": current_mode,
 	}
@@ -100,7 +100,10 @@ func from_dict(data: Dictionary) -> void:
 	set_reputation(int(data.get("reputation", START_REPUTATION)))
 	world_flags = (data.get("world_flags", {}) as Dictionary).duplicate(true)
 	
-	# Загружаем инвентарь
+	# Загрузка оценок (Шаг 5)
+	school_grades = (data.get("school_grades", {}) as Dictionary).duplicate(true)
+	
+	# Загрузка инвентаря
 	inventory.clear()
 	var loaded_inv: Array = data.get("inventory", [])
 	for item in loaded_inv:
@@ -113,7 +116,8 @@ func reset() -> void:
 	money = START_MONEY
 	reputation = START_REPUTATION
 	world_flags.clear()
-	inventory.clear() # Очищаем инвентарь при сбросе
+	inventory.clear()
+	school_grades.clear() # Очистка оценок при новой игре
 	current_room_code = "story"
 	current_mode = "story"
 	money_changed.emit(money)
