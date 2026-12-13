@@ -27,6 +27,11 @@ jobs:
         mv ~/.local/share/godot/export_templates/templates/* ~/.local/share/godot/export_templates/4.3.stable/
         rm -rf ~/.local/share/godot/export_templates/templates
 
+    # ДОБАВЛЕН ШАГ ИМПОРТА
+    - name: Import Resources
+      run: |
+        godot --headless --editor --quit
+
     - name: Export Windows EXE
       run: |
         mkdir -p build/windows
