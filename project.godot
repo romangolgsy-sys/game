@@ -19,6 +19,7 @@ MissionManager="*res://scripts/mission_manager.gd"
 SceneManager="*res://scripts/scene_manager.gd"
 EconomyManager="*res://scripts/economy_manager.gd"
 WantedManager="*res://scripts/wanted_manager.gd"
+OutfitManager="*res://scripts/outfit_manager.gd"
 
 [display]
 
