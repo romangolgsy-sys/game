@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="TuningPart" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/tuning_part.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "body_spoiler"
+display_name = "Спойлер"
+slot = "body"
+price = 300
+stat_mods = {
+"handling": 0.15
+}
