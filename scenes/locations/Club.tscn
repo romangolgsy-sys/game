@@ -1,0 +1,14 @@
+[gd_scene load_steps=4 format=3 uid="uid://club123"]
+
+[ext_resource type="Script" path="res://scripts/locations/Club.gd" id="1_clb"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_clb"]
+size = Vector3(15, 5, 15)
+
+[node name="Club" type="Area3D"]
+script = ExtResource("1_clb")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("BoxShape3D_clb")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]
