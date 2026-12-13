@@ -20,6 +20,7 @@ SceneManager="*res://scripts/scene_manager.gd"
 EconomyManager="*res://scripts/economy_manager.gd"
 WantedManager="*res://scripts/wanted_manager.gd"
 OutfitManager="*res://scripts/outfit_manager.gd"
+GarageManager="*res://scripts/garage_manager.gd"
 
 [display]
 
