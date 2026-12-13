@@ -1,0 +1,32 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://scripts/bridge.gd" id="1"]
+
+[sub_resource type="BoxShape3D" id="LeafLeft"]
+size = Vector3(20, 0.5, 10)
+
+[sub_resource type="BoxShape3D" id="LeafRight"]
+size = Vector3(20, 0.5, 10)
+
+[sub_resource type="BoxMesh" id="MeshLeft"]
+size = Vector3(20, 0.5, 10)
+
+[sub_resource type="BoxMesh" id="MeshRight"]
+size = Vector3(20, 0.5, 10)
+
+[node name="Bridge" type="Node3D"]
+script = ExtResource("1")
+
+[node name="LeafLeft" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10, 0, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="LeafLeft"]
+mesh = SubResource("MeshLeft")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 0, 0)
+
+[node name="LeafRight" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 0, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="LeafRight"]
+mesh = SubResource("MeshRight")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10, 0, 0)
