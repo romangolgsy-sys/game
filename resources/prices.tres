@@ -1,0 +1,10 @@
+# res://scripts/prices.gd
+class_name Prices
+extends Resource
+
+@export var bread: int = 2
+@export var water: int = 1
+@export var beer: int = 3
+@export var cigarettes: int = 5
+@export var phone_charge: int = 1
+@export var taxi_ride: int = 10
