@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="TuningPart" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/tuning_part.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "engine_turbo"
+display_name = "Турбина"
+slot = "engine"
+price = 1665
+stat_mods = {
+"engine_force": 150.0
+}
