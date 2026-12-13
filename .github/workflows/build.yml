@@ -1,0 +1,21 @@
+name: Build Game
+on:
+  push:
+    branches: [main]
+jobs:
+  export:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Setup Godot
+        uses: chickensoft-games/setup-godot@v1
+        with:
+          version: 4.3.0
+      - name: Export PC
+        run: godot --headless --export-release "Windows Desktop" build/game.exe
+      - name: Export Android
+        run: godot --headless --export-release "Android" build/game.apk
+      - name: Upload
+        uses: softprops/action-gh-release@v1
+        with:
+          files: build/*
