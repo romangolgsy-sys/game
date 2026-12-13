@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="TuningPart" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/tuning_part.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "brakes_sport"
+display_name = "Спорт-тормоза"
+slot = "brakes"
+price = 890
+stat_mods = {
+"brake_force": 5.0
+}
